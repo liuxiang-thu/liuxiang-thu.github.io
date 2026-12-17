@@ -544,15 +544,14 @@ window.SITE_CONTENT = {
           "marks": "†"
         }
       ],
-      "showCorresponding": true,
       "date": "",
       "summary": {
         "zh": "不同的能量函数和阻尼模型可能解释同一段运动，却对新动作给出不同预测。APHI 从图像序列中估计位置和动量，训练多个端口哈密顿模型，并优先尝试各模型对未来状态或能量梯度分歧较大的动作。在三个已知真实物理规律的系统中，相同交互预算下，主动采样比随机采样更快恢复真实能量函数，也提高了长期预测精度。",
         "en": "Different combinations of energy and damping can explain the same motion yet predict different responses to a new action. APHI infers positions and momenta from images and trains an ensemble of port-Hamiltonian models. It selects actions for which the models disagree about future states or energy gradients. Across three systems with known physics, this strategy recovered the energy function faster and improved long-horizon predictions compared with random actions under the same interaction budget."
       },
       "status": {
-        "zh": "论文手稿",
-        "en": "Manuscript"
+        "zh": "",
+        "en": ""
       },
       "arxiv": "",
       "project": "",

@@ -13,16 +13,7 @@
  async function loadLikes(){const endpoint=safeUrl(data.stats?.likesEndpoint);if(!endpoint||location.protocol==='file:')return;try{const j=await requestJson(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId:visitorId()})});likes=j.likes&&typeof j.likes==='object'?j.likes:{};likedPhotos=new Set(Array.isArray(j.liked)?j.liked:[]);if(route==='photography')render()}catch{}}
  async function likePhoto(id){const endpoint=safeUrl(data.stats?.likeEndpoint);if(!endpoint){toast(tr('爱心功能暂未连接','Likes are not connected yet'));return}const nextLiked=!likedPhotos.has(id);try{const j=await requestJson(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId:visitorId(),photoId:id,liked:nextLiked})});if(!Number.isSafeInteger(j.count)||j.count<0||typeof j.liked!=='boolean')throw Error();likes[id]=j.count;if(j.liked)likedPhotos.add(id);else likedPhotos.delete(id);document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('liked',j.liked);b.setAttribute('aria-pressed',String(j.liked));b.setAttribute('aria-label',j.liked?tr('取消这张照片的爱心','Remove like from this photograph'):tr('为这张照片点爱心','Like this photograph'));b.querySelector('.heart').textContent=j.liked?'♥':'♡';b.querySelector('[data-like-count]').textContent=j.count.toLocaleString()});toast(j.liked?tr('谢谢你的爱心','Thank you for the love'):tr('已取消爱心','Like removed'))}catch{toast(tr('暂时无法更新爱心，请稍后重试','Unable to update the like right now'))}}
  const link=(u,label,cls='')=>safeUrl(u)?`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer" class="${cls}">${esc(label)}</a>`:'';
- function authors(p){
-  if(!p.authors.length)return '';
-  const corresponding=a=>p.showCorresponding&&/[†‡]/.test(a.marks);
-  const names=p.authors.map(a=>{
-   const name=a.name==='Xiang Liu'?`<strong>${esc(a.name)}</strong>`:esc(a.name);
-   return corresponding(a)?`${name}<sup>†</sup>`:name;
-  });
-  const note=p.authors.some(corresponding)?`<small style="display:block">† ${tr('通讯作者','Corresponding authors')}</small>`:'';
-  return `<div class="authors">${names.join(', ')}${note}</div>`;
- }
+ const authors=p=>p.authors.length?`<div class="authors">${p.authors.map(a=>a.name==='Xiang Liu'?`<strong>${esc(a.name)}</strong>`:esc(a.name)).join(', ')}</div>`:'';
  const arxivId=p=>String(p.arxiv||'').match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/i)?.[1]||'';
  const arxivLabel=p=>arxivId(p)?'arXiv '+arxivId(p):'arXiv';
  const isRepo=p=>/^https:\/\/github\.com\//i.test(p.project);
