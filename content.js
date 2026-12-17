@@ -510,7 +510,41 @@ window.SITE_CONTENT = {
     {
       "id": "aphi",
       "title": "Active Port-Hamiltonian Identification",
-      "authors": [],
+      "authors": [
+        {
+          "name": "Shiqi Wei",
+          "marks": ""
+        },
+        {
+          "name": "Xiang Liu",
+          "marks": ""
+        },
+        {
+          "name": "Kevin Chen",
+          "marks": ""
+        },
+        {
+          "name": "Brian Qiu",
+          "marks": ""
+        },
+        {
+          "name": "Kunda Yan",
+          "marks": ""
+        },
+        {
+          "name": "Abudukelimu Wuerkaixi",
+          "marks": ""
+        },
+        {
+          "name": "Sen Cui",
+          "marks": "†"
+        },
+        {
+          "name": "Changshui Zhang",
+          "marks": "†"
+        }
+      ],
+      "showCorresponding": true,
       "date": "",
       "summary": {
         "zh": "不同的能量函数和阻尼模型可能解释同一段运动，却对新动作给出不同预测。APHI 从图像序列中估计位置和动量，训练多个端口哈密顿模型，并优先尝试各模型对未来状态或能量梯度分歧较大的动作。在三个已知真实物理规律的系统中，相同交互预算下，主动采样比随机采样更快恢复真实能量函数，也提高了长期预测精度。",
