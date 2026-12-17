@@ -13,7 +13,17 @@
  async function loadLikes(){const endpoint=safeUrl(data.stats?.likesEndpoint);if(!endpoint||location.protocol==='file:')return;try{const j=await requestJson(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId:visitorId()})});likes=j.likes&&typeof j.likes==='object'?j.likes:{};likedPhotos=new Set(Array.isArray(j.liked)?j.liked:[]);if(route==='photography')render()}catch{}}
  async function likePhoto(id){const endpoint=safeUrl(data.stats?.likeEndpoint);if(!endpoint){toast(tr('爱心功能暂未连接','Likes are not connected yet'));return}const nextLiked=!likedPhotos.has(id);try{const j=await requestJson(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId:visitorId(),photoId:id,liked:nextLiked})});if(!Number.isSafeInteger(j.count)||j.count<0||typeof j.liked!=='boolean')throw Error();likes[id]=j.count;if(j.liked)likedPhotos.add(id);else likedPhotos.delete(id);document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('liked',j.liked);b.setAttribute('aria-pressed',String(j.liked));b.setAttribute('aria-label',j.liked?tr('取消这张照片的爱心','Remove like from this photograph'):tr('为这张照片点爱心','Like this photograph'));b.querySelector('.heart').textContent=j.liked?'♥':'♡';b.querySelector('[data-like-count]').textContent=j.count.toLocaleString()});toast(j.liked?tr('谢谢你的爱心','Thank you for the love'):tr('已取消爱心','Like removed'))}catch{toast(tr('暂时无法更新爱心，请稍后重试','Unable to update the like right now'))}}
  const link=(u,label,cls='')=>safeUrl(u)?`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer" class="${cls}">${esc(label)}</a>`:'';
- const authors=p=>p.authors.length?`<div class="authors">${p.authors.map(a=>a.name==='Xiang Liu'?`<strong>${esc(a.name)}</strong>`:esc(a.name)).join(', ')}</div>`:'';
+ const authorKey=()=>`<p class="author-key"><span><sup>*</sup> ${tr('同等贡献','Equal contribution')}</span><span><sup>†</sup> ${tr('通讯作者','Corresponding author')}</span></p>`;
+ function authors(p){
+  if(!p.authors.length)return '';
+  const names=p.authors.map(a=>{
+   const name=a.name==='Xiang Liu'?`<strong>${esc(a.name)}</strong>`:esc(a.name);
+   // Project leads marked ‡ are also corresponding authors.
+   const marks=(a.marks||'').replace('‡','†');
+   return marks?`${name}<sup>${esc(marks)}</sup>`:name;
+  });
+  return `<div class="authors">${names.join(', ')}</div>`;
+ }
  const arxivId=p=>String(p.arxiv||'').match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/i)?.[1]||'';
  const arxivLabel=p=>arxivId(p)?'arXiv '+arxivId(p):'arXiv';
  const isRepo=p=>/^https:\/\/github\.com\//i.test(p.project);
@@ -21,7 +31,14 @@
  const primary=p=>(isRepo(p)&&p.arxiv)||p.project||p.arxiv||p.openreview;
  const sortedPapers=()=>[...data.papers].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||((a.order??0)-(b.order??0)));
  const heading=(n,z,e)=>`<div class="section-heading"><span class="num">${n}</span><h2>${tr(z,e)}</h2><span class="en">${e.toUpperCase()}</span></div>`;
- const paperStatus=p=>{const status=t(p.status).replace(/\barXiv\b(?!\s+\d)/g,arxivLabel(p));return status?`<div class="status">${esc(status)}${p.workshops?.length?`<span class="workshop-venues">${p.workshops.map(w=>esc(w)).join(' · ')}</span>`:''}</div>`:''};
+ function paperStatus(p){
+  const status=t(p.status).replace(/\barXiv\b(?!\s+\d)/g,arxivLabel(p));
+  if(!status)return '';
+  const [source,...venues]=status.split(' · ');
+  const venue=venues.length?` · <strong>${esc(venues.join(' · '))}</strong>`:'';
+  const workshops=p.workshops?.length?`<span class="workshop-venues">${p.workshops.map(w=>esc(w)).join(' · ')}</span>`:'';
+  return `<div class="status">${esc(source)}${venue}${workshops}</div>`;
+ }
  const certificateButton=h=>h.certificate?`<button class="certificate-button" data-certificate="${esc(safeUrl(h.certificate,true))}" data-caption="${esc(t(h.title))}" aria-label="${tr('查看证书：','View certificate: ')}${esc(t(h.title))}" aria-expanded="false"><span aria-hidden="true">▧</span><small>${tr('证书','CERT')}</small></button>`:h.certificatePending?`<button class="certificate-button" disabled title="${tr('证书待补充','Certificate to be added')}" aria-label="${tr('证书待补充：','Certificate to be added: ')}${esc(t(h.title))}"><span aria-hidden="true">▧</span><small>${tr('待补','SOON')}</small></button>`:'';
 
  const copyControl=v=>`<span class="copy-control"><button class="copy-text" data-copy="${esc(v)}">${esc(v)}</button><button class="copy-icon" data-copy="${esc(v)}" aria-label="${tr('复制','Copy')} ${esc(v)}" title="${tr('复制','Copy')}">⧉</button></span>`;
@@ -35,7 +52,7 @@
  <section class="section">${heading('03','部分荣誉与获奖','Honors & Awards')}<div class="honor-columns">${['graduate','undergraduate'].map((g,i)=>`<details class="honor-stage" ${i?'':'open'}><summary class="subheading">${i?tr('本科阶段','Undergraduate'):tr('硕士阶段','Graduate')}</summary><div class="honor-list">${data.honors[g].map(h=>`<article class="honor ${g==='undergraduate'?'honor-compact':''}"><time>${esc(h.date)}</time><div class="honor-copy"><strong>${esc(t(h.title))}</strong><p>${esc(t(h.detail))}</p>${h.team?`<p class="honor-team">${esc(t(h.team))}</p>`:''}</div>${certificateButton(h)}</article>`).join('')}</div></details>`).join('')}</div></section>
  <section class="section">${heading('04','论文列表','Publications')}${publications(false)}</section>`}
  function publications(detail){
-  return sortedPapers().map((p,i)=>detail?paper(p):`<article class="citation ${p.pinned?'pinned':''}"><span class="index">${String(i+1).padStart(2,'0')}${p.pinned?'<span class="pin-star" aria-label="Pinned">★</span>':''}</span><div><h3>${link(primary(p),p.title)}</h3>${authors(p)}${paperStatus(p)}</div><div class="links">${links(p)}</div></article>`).join('');
+  return authorKey()+sortedPapers().map((p,i)=>detail?paper(p):`<article class="citation ${p.pinned?'pinned':''}"><span class="index">${String(i+1).padStart(2,'0')}${p.pinned?'<span class="pin-star" aria-label="Pinned">★</span>':''}</span><div><h3>${link(primary(p),p.title)}</h3>${authors(p)}${paperStatus(p)}</div><div class="links">${links(p)}</div></article>`).join('');
  }
  function paper(p){return `<article class="paper-card ${p.pinned?'pinned':''}"><div class="paper-art">${p.pinned?'<span class="paper-pin" aria-label="Pinned">★</span>':''}${p.image?`<button data-lightbox="${esc(safeUrl(p.image,true))}" data-caption="${esc(p.title)}" aria-label="${tr('放大论文图片','Enlarge paper figure')}"><img src="${esc(safeUrl(p.image,true))}" alt="${esc(p.title)} — ${esc(t(p.figure))}" loading="lazy"></button><div class="figure-label">${esc(t(p.figure))}</div>`:`<div class="paper-monogram">${esc(p.title.split(':')[0])}</div><div class="figure-label">${tr('方法图待补充','FIGURE TO BE ADDED')}</div>`}</div><div class="paper-content"><h2>${link(primary(p),p.title)}</h2>${authors(p)}<p class="abstract">${esc(t(p.summary))}</p><div class="paper-meta">${paperStatus(p)}<div class="links">${links(p)}</div></div></div></article>`}
  function research(){return `<div class="page-heading"><div><div class="eyebrow">CHAPTER 02 / RESEARCH</div><h1>${tr('论文介绍','Research')}</h1></div></div>${publications(true)}`}

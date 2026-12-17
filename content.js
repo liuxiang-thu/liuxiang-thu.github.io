@@ -1,6 +1,6 @@
 window.SITE_CONTENT = {
   "version": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "profile": {
     "name": {
       "zh": "刘翔",
@@ -203,7 +203,7 @@ window.SITE_CONTENT = {
       "authors": [
         {
           "name": "Xiang Liu",
-          "marks": "*"
+          "marks": ""
         },
         {
           "name": "Kunwei Wu",
@@ -253,7 +253,7 @@ window.SITE_CONTENT = {
       "authors": [
         {
           "name": "Haoxiang Huang",
-          "marks": "*"
+          "marks": ""
         },
         {
           "name": "Xiang Liu",

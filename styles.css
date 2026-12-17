@@ -79,3 +79,11 @@
 @media(min-width:521px){.citation{grid-template-columns:28px minmax(0,1fr) 145px}}
 @media(max-width:760px){.resume-downloads{gap:7px}.resume-button{gap:5px;padding-inline:6px}}
 @media(max-width:520px){.profile-media{align-self:center;width:min(280px,100%)}}
+
+.author-key{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:12px;line-height:1.6;margin:-12px 0 12px}
+.author-key span{white-space:nowrap}
+.author-key sup,.authors sup{color:var(--accent);font-size:11px;line-height:0;font-weight:600}
+.authors sup{margin-left:1px}
+.status strong{font-weight:700;color:var(--ink)}
+.paper-content .status strong{color:var(--accent)}
+@media(max-width:520px){.author-key{font-size:11px;column-gap:12px}}
