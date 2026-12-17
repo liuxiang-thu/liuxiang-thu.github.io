@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="486" viewBox="0 0 880 486">
+  <title>Active action selection by model disagreement</title>
+  <desc>Three models agree on the observed path. Their predictions for action B spread farther apart than for action A. The agent chooses B to learn from the next observation.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#d8e2eb" fill="none"/>
+    </pattern>
+    <g id="history" stroke="#34485b" stroke-width="6" fill="white">
+      <path d="M0 86Q54 -5 122 0" fill="none"/>
+      <circle cy="86" r="6"/><circle cx="34" cy="41" r="6"/><circle cx="75" cy="11" r="6"/><circle cx="122" r="8"/>
+    </g>
+  </defs>
+  <rect width="880" height="486" fill="#fff"/>
+  <g font-family="Arial, sans-serif" fill="#243850">
+    <rect x="12" y="14" width="414" height="374" rx="14" fill="#f5f8fb"/>
+    <rect x="454" y="14" width="414" height="374" rx="14" fill="#f1f9f8" stroke="#168479" stroke-width="3"/>
+    <path fill="url(#grid)" d="M38 92H400V310H38ZM480 92H842V310H480Z"/>
+    <g font-size="30" font-weight="bold">
+      <text x="40" y="62">Action A</text>
+      <text x="482" y="62">Action B</text>
+      <rect x="682" y="32" width="158" height="44" rx="22" fill="#137669"/>
+      <text x="761" y="62" text-anchor="middle" fill="white" font-size="24">Selected</text>
+    </g>
+    <g stroke-width="6" fill="none" stroke-linecap="round">
+      <path stroke="#1769af" d="M178 173C255 177 288 258 375 227M620 173C694 177 729 281 817 287"/>
+      <path stroke="#138575" d="M178 173C255 177 288 250 375 210M620 173C694 177 737 239 817 198"/>
+      <path stroke="#b65c26" d="M178 173C255 177 288 239 375 193M620 173C694 177 737 131 817 108"/>
+      <use href="#history" x="56" y="173"/><use href="#history" x="498" y="173"/>
+    </g>
+    <g fill="#1769af"><circle cx="375" cy="227" r="7"/><circle cx="817" cy="287" r="7"/></g>
+    <g fill="#138575"><circle cx="375" cy="210" r="7"/><circle cx="817" cy="198" r="7"/></g>
+    <g fill="#b65c26"><circle cx="375" cy="193" r="7"/><circle cx="817" cy="108" r="7"/></g>
+    <g font-size="29" text-anchor="middle">
+      <text x="219" y="357">Low disagreement</text>
+      <text x="661" y="357" fill="#137669">High disagreement</text>
+    </g>
+    <g font-size="26">
+      <path stroke="#34485b" stroke-width="6" d="M67 439h58"/>
+      <circle cx="96" cy="439" r="7" stroke="#34485b" stroke-width="5" fill="white"/>
+      <text x="145" y="448">Observed motion</text>
+      <path stroke="#1769af" stroke-width="5" d="M488 428h58"/>
+      <path stroke="#138575" stroke-width="5" d="M488 439h58"/>
+      <path stroke="#b65c26" stroke-width="5" d="M488 450h58"/>
+      <text x="565" y="448">Model predictions</text>
+    </g>
+  </g>
+</svg>

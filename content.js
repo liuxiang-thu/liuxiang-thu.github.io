@@ -1,6 +1,6 @@
 window.SITE_CONTENT = {
   "version": 1,
-  "updated": "2026-10-23",
+  "updated": "2026-12-17",
   "profile": {
     "name": {
       "zh": "刘翔",
@@ -198,6 +198,154 @@ window.SITE_CONTENT = {
   },
   "papers": [
     {
+      "id": "confal",
+      "title": "ConfAL-WM: Confidence-Guided Active Learning for Action-Conditioned World Models",
+      "authors": [
+        {
+          "name": "Xiang Liu",
+          "marks": "*"
+        },
+        {
+          "name": "Kunwei Wu",
+          "marks": ""
+        },
+        {
+          "name": "Miao Liu",
+          "marks": ""
+        },
+        {
+          "name": "Sen Cui",
+          "marks": "‡"
+        },
+        {
+          "name": "Changshui Zhang",
+          "marks": "†"
+        }
+      ],
+      "date": "2026-08-26",
+      "summary": {
+        "zh": "通过轻量级置信度探针定位世界模型预测中的困难时空区域，将密集置信度聚合为任务、帧与局部区域级评分，用于主动数据选择与局部训练增强，提高目标域后训练的数据效率和具身轨迹一致性。",
+        "en": "ConfAL-WM uses a lightweight confidence probe to locate difficult spatiotemporal regions in world-model predictions. Dense confidence maps become task-, frame-, and patch-level scores for active data selection and localized training enhancement, improving post-training efficiency and embodied trajectory consistency."
+      },
+      "status": {
+        "zh": "arXiv · NeurIPS 2026 Workshops",
+        "en": "arXiv · NeurIPS 2026 Workshops"
+      },
+      "arxiv": "https://arxiv.org/abs/2608.25572",
+      "project": "https://ConfAL-WM.github.io/",
+      "openreview": "",
+      "image": "assets/papers/confal.png",
+      "figure": {
+        "zh": "图 1 · 论文原图",
+        "en": "FIG. 1 · FROM THE PAPER"
+      },
+      "order": 0,
+      "pinned": false,
+      "workshops": [
+        "Physical World Model",
+        "Continual World Models",
+        "Robot Learning with World Models: Capabilities, Frontiers, and Challenges"
+      ]
+    },
+    {
+      "id": "hami",
+      "title": "HamiFormer: Dual-Expert Diffusion Fields With Affine Symplectic Maps",
+      "authors": [
+        {
+          "name": "Haoxiang Huang",
+          "marks": "*"
+        },
+        {
+          "name": "Xiang Liu",
+          "marks": ""
+        },
+        {
+          "name": "Shuwei Wang",
+          "marks": ""
+        },
+        {
+          "name": "Jingheng Ma",
+          "marks": ""
+        },
+        {
+          "name": "Sen Cui",
+          "marks": ""
+        }
+      ],
+      "date": "2026-09-26",
+      "summary": {
+        "zh": "提出用于混合动力学长程轨迹预测的双专家扩散场：以整窗扩散专家与“哈密顿传播＋学习残差”专家逐步路由混合，并将混合状态反馈给后续物理传播，以削弱自回归误差累积。PLAS 在物理时间上并行构造固定锚点仿射辛映射，Regime Model Tree 则针对平滑演化、碰撞与误差恢复等动力学区域自适应残差和路由；在两套 HamiBalls 基准的 192 步评测中均提升长程稳定性。",
+        "en": "HamiFormer targets long-horizon trajectory prediction under hybrid dynamics with a dual-expert diffusion field. A whole-window diffusion expert is routed with residual-corrected Hamiltonian propagation, and each mixed state is fed into the next physical step to attenuate inherited autoregressive error. PLAS constructs fixed-anchor affine symplectic maps with derivatives evaluated in parallel over physical time, while a Regime Model Tree adapts residuals and routing across smooth motion, collisions, and error-recovery regimes. The method improves 192-step stability on both HamiBalls benchmarks."
+      },
+      "status": {
+        "zh": "arXiv · ICLR 2027 Poster",
+        "en": "arXiv · ICLR 2027 Poster"
+      },
+      "arxiv": "https://arxiv.org/abs/2609.32838",
+      "project": "https://hamiformer.github.io/",
+      "openreview": "https://openreview.net/forum?id=Xh36ESRChj",
+      "image": "assets/papers/hami.png",
+      "figure": {
+        "zh": "图 1 · 论文原图",
+        "en": "FIG. 1 · FROM THE PAPER"
+      },
+      "order": 1,
+      "pinned": false
+    },
+    {
+      "id": "scene",
+      "title": "Scene2Demo: Self-Evolving Embodied Data Generation via Object-Action Graph",
+      "authors": [
+        {
+          "name": "Xiang Liu",
+          "marks": "*"
+        },
+        {
+          "name": "Sen Cui",
+          "marks": "*†"
+        },
+        {
+          "name": "Guocai Yao",
+          "marks": ""
+        },
+        {
+          "name": "Zhong Cao",
+          "marks": ""
+        },
+        {
+          "name": "Jingheng Ma",
+          "marks": ""
+        },
+        {
+          "name": "Min Zhang",
+          "marks": ""
+        },
+        {
+          "name": "Changshui Zhang",
+          "marks": "†"
+        }
+      ],
+      "date": "2026-02-12",
+      "summary": {
+        "zh": "从一张真实场景图像与自然语言任务出发，自动构建交互式仿真场景和可执行机器人示范。对象—动作图连接任务状态与动作，视觉反馈驱动的自迭代修正失败执行，为下游策略学习提供离线具身数据。",
+        "en": "Starting from a real-world image and a natural-language task, Scene2Demo builds an interactive simulated scene and executable robot demonstrations. An object-action graph organizes task states and transitions, while visual feedback refines failed executions to produce offline embodied data for downstream policy learning."
+      },
+      "status": {
+        "zh": "arXiv · FMEA @ CVPR 2026 · Poster",
+        "en": "arXiv · FMEA @ CVPR 2026 · Poster"
+      },
+      "arxiv": "https://arxiv.org/abs/2602.12065",
+      "project": "https://scene2demo-anon.github.io/",
+      "openreview": "",
+      "image": "assets/papers/scene.png",
+      "figure": {
+        "zh": "图 1 · 论文原图",
+        "en": "FIG. 1 · FROM THE PAPER"
+      },
+      "order": 2,
+      "pinned": false
+    },
+    {
       "id": "lpa",
       "title": "LPA-CWM: A Learned Physical Adjudicator for Motion Reasoning with Counterfactual World Models",
       "authors": [
@@ -235,7 +383,6 @@ window.SITE_CONTENT = {
         }
       ],
       "date": "2026-09-12",
-      "first": true,
       "summary": {
         "zh": "将反事实世界模型中不同干预响应的聚合建模为候选可靠性学习。轻量级物理裁决器比较视觉上下文与响应结构，为候选结果分配权重，并结合完整性感知的评估协议，提升运动定位、轨迹完整性与连续性。",
         "en": "LPA-CWM learns the relative reliability of counterfactual responses instead of weighting them equally. A lightweight physical adjudicator combines visual context with response structure to weight candidates, improving motion localization and trajectory completeness. A completeness-aware evaluation protocol also accounts for missing predictions and temporal continuity."
@@ -252,24 +399,84 @@ window.SITE_CONTENT = {
         "zh": "图 1 · 论文原图",
         "en": "FIG. 1 · FROM THE PAPER"
       },
-      "order": 0,
+      "order": 3,
       "pinned": false
     },
     {
-      "id": "confal",
-      "title": "ConfAL-WM: Confidence-Guided Active Learning for Action-Conditioned World Models",
+      "id": "etherwm",
+      "title": "EtherWM: Large Video Models for Minute-Long Robot World Modeling",
       "authors": [
         {
-          "name": "Xiang Liu",
+          "name": "Shiqin Nie",
           "marks": "*"
         },
         {
-          "name": "Kunwei Wu",
+          "name": "Junyu Wu",
+          "marks": "*"
+        },
+        {
+          "name": "Youyi Kou",
+          "marks": ""
+        },
+        {
+          "name": "Xiang Liu",
+          "marks": ""
+        },
+        {
+          "name": "Brian Qiu",
+          "marks": ""
+        },
+        {
+          "name": "Yinchen Tian",
+          "marks": ""
+        },
+        {
+          "name": "Baohua Yin",
+          "marks": ""
+        },
+        {
+          "name": "Jiajun Liu",
+          "marks": ""
+        },
+        {
+          "name": "Jingheng Ma",
+          "marks": ""
+        },
+        {
+          "name": "Shiji Zhou",
+          "marks": ""
+        },
+        {
+          "name": "Guocai Yao",
+          "marks": ""
+        },
+        {
+          "name": "Zhiwei Yu",
+          "marks": ""
+        },
+        {
+          "name": "Pengwei Wang",
+          "marks": ""
+        },
+        {
+          "name": "Zeyu Zhang",
+          "marks": ""
+        },
+        {
+          "name": "Zhaoxin Fan",
+          "marks": ""
+        },
+        {
+          "name": "Mengdi Xu",
           "marks": ""
         },
         {
           "name": "Miao Liu",
           "marks": ""
+        },
+        {
+          "name": "TieLin Shi",
+          "marks": "†"
         },
         {
           "name": "Sen Cui",
@@ -280,188 +487,48 @@ window.SITE_CONTENT = {
           "marks": "†"
         }
       ],
-      "date": "2026-08-26",
-      "first": true,
+      "date": "2026-12-16",
       "summary": {
-        "zh": "通过轻量级置信度探针定位世界模型预测中的困难时空区域，将密集置信度聚合为任务、帧与局部区域级评分，用于主动数据选择与局部训练增强，提高目标域后训练的数据效率和具身轨迹一致性。",
-        "en": "ConfAL-WM uses a lightweight confidence probe to locate difficult spatiotemporal regions in world-model predictions. Dense confidence maps become task-, frame-, and patch-level scores for active data selection and localized training enhancement, improving post-training efficiency and embodied trajectory consistency."
-      },
-      "status": {
-        "zh": "arXiv · NeurIPS 2026 Workshops",
-        "en": "arXiv · NeurIPS 2026 Workshops"
-      },
-      "arxiv": "https://arxiv.org/abs/2608.25572",
-      "project": "https://ConfAL-WM.github.io/",
-      "openreview": "",
-      "image": "assets/papers/confal.png",
-      "figure": {
-        "zh": "图 1 · 论文原图",
-        "en": "FIG. 1 · FROM THE PAPER"
-      },
-      "order": 0,
-      "pinned": true,
-      "workshops": [
-        "Physical World Model",
-        "Continual World Models",
-        "Robot Learning with World Models: Capabilities, Frontiers, and Challenges"
-      ]
-    },
-    {
-      "id": "scene",
-      "title": "Scene2Demo: Self-Evolving Embodied Data Generation via Object-Action Graph",
-      "authors": [
-        {
-          "name": "Xiang Liu",
-          "marks": "*"
-        },
-        {
-          "name": "Sen Cui",
-          "marks": "*†"
-        },
-        {
-          "name": "Guocai Yao",
-          "marks": ""
-        },
-        {
-          "name": "Zhong Cao",
-          "marks": ""
-        },
-        {
-          "name": "Jingheng Ma",
-          "marks": ""
-        },
-        {
-          "name": "Min Zhang",
-          "marks": ""
-        },
-        {
-          "name": "Changshui Zhang",
-          "marks": "†"
-        }
-      ],
-      "date": "2026-02-12",
-      "first": true,
-      "summary": {
-        "zh": "从一张真实场景图像与自然语言任务出发，自动构建交互式仿真场景和可执行机器人示范。对象—动作图连接任务状态与动作，视觉反馈驱动的自迭代修正失败执行，为下游策略学习提供离线具身数据。",
-        "en": "Starting from a real-world image and a natural-language task, Scene2Demo builds an interactive simulated scene and executable robot demonstrations. An object-action graph organizes task states and transitions, while visual feedback refines failed executions to produce offline embodied data for downstream policy learning."
-      },
-      "status": {
-        "zh": "arXiv · FMEA @ CVPR 2026 · Poster",
-        "en": "arXiv · FMEA @ CVPR 2026 · Poster"
-      },
-      "arxiv": "https://arxiv.org/abs/2602.12065",
-      "project": "https://scene2demo-anon.github.io/",
-      "openreview": "",
-      "image": "assets/papers/scene.png",
-      "figure": {
-        "zh": "图 1 · 论文原图",
-        "en": "FIG. 1 · FROM THE PAPER"
-      },
-      "order": 2,
-      "pinned": false
-    },
-    {
-      "id": "hami",
-      "title": "HamiFormer: Dual-Expert Diffusion Fields With Affine Symplectic Maps",
-      "authors": [
-        {
-          "name": "Haoxiang Huang",
-          "marks": "*"
-        },
-        {
-          "name": "Xiang Liu",
-          "marks": ""
-        },
-        {
-          "name": "Shuwei Wang",
-          "marks": ""
-        },
-        {
-          "name": "Jingheng Ma",
-          "marks": ""
-        },
-        {
-          "name": "Sen Cui",
-          "marks": ""
-        }
-      ],
-      "date": "2026-09-26",
-      "first": false,
-      "summary": {
-        "zh": "提出用于混合动力学长程轨迹预测的双专家扩散场：以整窗扩散专家与“哈密顿传播＋学习残差”专家逐步路由混合，并将混合状态反馈给后续物理传播，以削弱自回归误差累积。PLAS 在物理时间上并行构造固定锚点仿射辛映射，Regime Model Tree 则针对平滑演化、碰撞与误差恢复等动力学区域自适应残差和路由；在两套 HamiBalls 基准的 192 步评测中均提升长程稳定性。",
-        "en": "HamiFormer targets long-horizon trajectory prediction under hybrid dynamics with a dual-expert diffusion field. A whole-window diffusion expert is routed with residual-corrected Hamiltonian propagation, and each mixed state is fed into the next physical step to attenuate inherited autoregressive error. PLAS constructs fixed-anchor affine symplectic maps with derivatives evaluated in parallel over physical time, while a Regime Model Tree adapts residuals and routing across smooth motion, collisions, and error-recovery regimes. The method improves 192-step stability on both HamiBalls benchmarks."
+        "zh": "机器人连续操作一分钟后，生成的视频还能跟上机械臂的动作吗？EtherWM 用轻量级运动网络根据历史画面和执行轨迹预测状态变化，再用预测与视频模型之间的偏差修正去噪过程。短期参考帧与长期记忆共同维持跨片段的一致性。在布料放置和桌面整理两项真机任务中，用 EtherWM 代替 MiniWorld 对同一策略生成的候选轨迹排序，成功率均提高了 25 个百分点。",
+        "en": "Can a video model keep following a robot’s actions after a minute of continuous manipulation? EtherWM predicts changes in the scene from past frames and robot trajectories. It uses the discrepancy between these predictions and the video model’s estimate to guide denoising. Recent frames and a long-term archive keep successive clips consistent. When ranking trajectories from the same policy, EtherWM improved real-robot success by 25 percentage points over MiniWorld on both cloth placement and tabletop cleanup."
       },
       "status": {
         "zh": "arXiv",
         "en": "arXiv"
       },
-      "arxiv": "https://arxiv.org/abs/2609.32838",
-      "project": "https://hamiformer.github.io/",
-      "openreview": "https://openreview.net/forum?id=Xh36ESRChj",
-      "image": "assets/papers/hami.png",
+      "arxiv": "https://arxiv.org/abs/2612.26939",
+      "project": "https://etherwm.github.io/",
+      "openreview": "",
+      "image": "assets/papers/etherwm.png",
       "figure": {
         "zh": "图 1 · 论文原图",
         "en": "FIG. 1 · FROM THE PAPER"
       },
-      "order": 1,
+      "order": 4,
       "pinned": false
     },
     {
-      "id": "geoco",
-      "title": "GeoCo-SAVi: Geometry-Consistent Slot Attention for Explicitly Editable Object Representations",
-      "authors": [
-        {
-          "name": "Haoxiang Huang",
-          "marks": "*"
-        },
-        {
-          "name": "Zhekai Wang",
-          "marks": "*"
-        },
-        {
-          "name": "Xiang Liu",
-          "marks": ""
-        },
-        {
-          "name": "Shuwei Wang",
-          "marks": ""
-        },
-        {
-          "name": "Yiwen Sun",
-          "marks": ""
-        },
-        {
-          "name": "Zhiwei Yu",
-          "marks": ""
-        },
-        {
-          "name": "Jingheng Ma",
-          "marks": ""
-        },
-        {
-          "name": "Changshui Zhang",
-          "marks": "†"
-        }
-      ],
-      "date": "2026-09-06",
-      "first": false,
+      "id": "aphi",
+      "title": "Active Port-Hamiltonian Identification",
+      "authors": [],
+      "date": "",
       "summary": {
-        "zh": "让对象中心表征中的位置与尺度成为真正可控的几何变量。通过空间等变的对象解码器、位置对齐与外观移植，使几何编辑与渲染结果保持一致，并减少外观变化对位置、尺度语义的干扰。",
-        "en": "GeoCo-SAVi makes position and scale effective controls in object-centric representations. A spatially equivariant object-wise decoder, position alignment, and appearance transplantation align geometry with rendered output, reducing the interference of appearance changes with geometric semantics."
+        "zh": "不同的能量函数和阻尼模型可能解释同一段运动，却对新动作给出不同预测。APHI 从图像序列中估计位置和动量，训练多个端口哈密顿模型，并优先尝试各模型对未来状态或能量梯度分歧较大的动作。在三个已知真实物理规律的系统中，相同交互预算下，主动采样比随机采样更快恢复真实能量函数，也提高了长期预测精度。",
+        "en": "Different combinations of energy and damping can explain the same motion yet predict different responses to a new action. APHI infers positions and momenta from images and trains an ensemble of port-Hamiltonian models. It selects actions for which the models disagree about future states or energy gradients. Across three systems with known physics, this strategy recovered the energy function faster and improved long-horizon predictions compared with random actions under the same interaction budget."
       },
       "status": {
-        "zh": "arXiv",
-        "en": "arXiv"
+        "zh": "论文手稿",
+        "en": "Manuscript"
       },
-      "arxiv": "https://arxiv.org/abs/2609.06628",
+      "arxiv": "",
       "project": "",
-      "openreview": "",
-      "image": "assets/papers/geoco.png",
+      "openreview": "https://openreview.net/forum?id=GcmZ5sto2t",
+      "image": "assets/papers/aphi.svg",
       "figure": {
-        "zh": "图 1 · 论文原图",
-        "en": "FIG. 1 · FROM THE PAPER"
+        "zh": "方法示意 · 根据模型分歧选择动作",
+        "en": "SCHEMATIC · ACTION SELECTION"
       },
-      "order": 0,
+      "order": 5,
       "pinned": false
     },
     {
@@ -506,7 +573,6 @@ window.SITE_CONTENT = {
         }
       ],
       "date": "2026-08-24",
-      "first": false,
       "summary": {
         "zh": "以对象掩码支持区域构建显式状态，将软哈密顿动力学先验引入对象中心世界模型，并将外观与身份信息保存在独立视觉上下文中，提高物体状态建模与长时程闭环预测的稳定性。",
         "en": "MOSH-WM grounds explicit object states in mask-owned image support and introduces a soft Hamiltonian prior for object-centric dynamics. Appearance and identity are kept in a separate visual context, improving object-state modeling and stability during long-horizon closed-loop prediction."
@@ -516,14 +582,71 @@ window.SITE_CONTENT = {
         "en": "arXiv"
       },
       "arxiv": "https://arxiv.org/abs/2608.22750",
-      "project": "",
+      "project": "https://github.com/moshwm-anon/-moshwm-anon.github.io",
       "openreview": "",
       "image": "assets/papers/mosh.png",
       "figure": {
         "zh": "图 1 · 论文原图",
         "en": "FIG. 1 · FROM THE PAPER"
       },
-      "order": 2,
+      "order": 6,
+      "pinned": false
+    },
+    {
+      "id": "geoco",
+      "title": "GeoCo-SAVi: Geometry-Consistent Slot Attention for Explicitly Editable Object Representations",
+      "authors": [
+        {
+          "name": "Haoxiang Huang",
+          "marks": "*"
+        },
+        {
+          "name": "Zhekai Wang",
+          "marks": "*"
+        },
+        {
+          "name": "Xiang Liu",
+          "marks": ""
+        },
+        {
+          "name": "Shuwei Wang",
+          "marks": ""
+        },
+        {
+          "name": "Yiwen Sun",
+          "marks": ""
+        },
+        {
+          "name": "Zhiwei Yu",
+          "marks": ""
+        },
+        {
+          "name": "Jingheng Ma",
+          "marks": ""
+        },
+        {
+          "name": "Changshui Zhang",
+          "marks": "†"
+        }
+      ],
+      "date": "2026-09-06",
+      "summary": {
+        "zh": "让对象中心表征中的位置与尺度成为真正可控的几何变量。通过空间等变的对象解码器、位置对齐与外观移植，使几何编辑与渲染结果保持一致，并减少外观变化对位置、尺度语义的干扰。",
+        "en": "GeoCo-SAVi makes position and scale effective controls in object-centric representations. A spatially equivariant object-wise decoder, position alignment, and appearance transplantation align geometry with rendered output, reducing the interference of appearance changes with geometric semantics."
+      },
+      "status": {
+        "zh": "arXiv",
+        "en": "arXiv"
+      },
+      "arxiv": "https://arxiv.org/abs/2609.06628",
+      "project": "https://geoco-savi.github.io/",
+      "openreview": "",
+      "image": "assets/papers/geoco.png",
+      "figure": {
+        "zh": "图 1 · 论文原图",
+        "en": "FIG. 1 · FROM THE PAPER"
+      },
+      "order": 7,
       "pinned": false
     }
   ],
