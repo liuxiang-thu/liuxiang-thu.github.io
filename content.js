@@ -269,7 +269,7 @@ window.SITE_CONTENT = {
         },
         {
           "name": "Sen Cui",
-          "marks": ""
+          "marks": "†"
         }
       ],
       "date": "2026-09-26",
