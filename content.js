@@ -1,6 +1,6 @@
 window.SITE_CONTENT = {
   "version": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "profile": {
     "name": {
       "zh": "刘翔",
@@ -3272,9 +3272,20 @@ window.SITE_CONTENT = {
     }
   ],
   "stats": {
-    "endpoint": "https://xiang-homepage-visitors.juziliu15.workers.dev/stats",
-    "visitEndpoint": "https://xiang-homepage-visitors.juziliu15.workers.dev/visit",
-    "likesEndpoint": "https://xiang-homepage-visitors.juziliu15.workers.dev/likes",
-    "likeEndpoint": "https://xiang-homepage-visitors.juziliu15.workers.dev/like"
+    "visitorOrigin": "https://liuxiang-thu.github.io",
+    "previousVisitors": 133,
+    "photoCounter": "https://countapi.mileshilliard.com/api/v1",
+    "previousLikes": {
+      "2025-g11-03": 1,
+      "2026-g01-01": 1,
+      "2026-g01-02": 1,
+      "2026-g01-04": 2,
+      "2026-g01-05": 1,
+      "2026-g01-07": 2,
+      "2026-g01-08": 1,
+      "2026-g01-09": 1,
+      "2026-g01-10": 1,
+      "2026-g02-01": 1
+    }
   }
 };

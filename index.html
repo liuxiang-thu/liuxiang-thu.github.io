@@ -7,21 +7,35 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/fonts/source-sans-pro-variable.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="font" href="assets/fonts/noto-sans-sc.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="content.js" defer></script><script src="app.js" defer></script>
+  <link rel="preload" as="font" href="assets/fonts/noto-sans-sc.woff2?v=20261219" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261219">
+  <script src="content.js?v=20261219" defer></script><script src="app.js?v=20261219" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳转到正文 / Skip to content</a>
   <header class="masthead"><div class="bar">
     <a class="wordmark site-signature" href="#about" aria-label="橘子掉了一地，返回基本信息">橘子掉了一地<span>Juzi Liu</span></a>
     <nav id="chapters" aria-label="章节"><a href="#about" data-nav="about">基本信息</a><a href="#research" data-nav="research">论文介绍</a><a href="#photography" data-nav="photography">摄影作品集</a></nav>
-    <div class="utilities"><button id="language" title="Switch language" aria-label="切换中英文">EN</button><button id="theme" aria-label="切换深色主题" title="颜色主题">◐</button><button id="visits" aria-label="浏览统计" title="浏览统计"><span class="visit-eye" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span id="visit-count">—</span></button></div>
+    <div class="utilities"><button id="language" title="Switch language" aria-label="切换中英文">EN</button><button id="theme" aria-label="切换深色主题" title="颜色主题">◐</button></div>
   </div></header>
   <main id="main" tabindex="-1"></main>
-  <footer id="footer"></footer>
-  <button id="back-top" hidden aria-label="回到顶部">↑ <span>TOP</span></button>
-  <dialog id="stats-dialog"><button class="dialog-close" aria-label="关闭">×</button><div id="stats-body"></div></dialog>
+  <footer id="footer">
+    <picture class="campus-view">
+      <source media="(max-width:760px)" srcset="assets/campus/auditorium-level-mobile.webp">
+      <img src="assets/campus/auditorium-level.webp" width="2846" height="603" alt="" loading="lazy">
+    </picture>
+    <div class="footer-inner">
+      <h2 id="footer-heading">友情链接</h2>
+      <div class="footer-links">
+        <a id="lab-link" href="https://bigeye-lab.github.io/" target="_blank" rel="noopener noreferrer">大眼睛实验室</a>
+        <a id="thu-link" href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener noreferrer">清华大学</a>
+      </div>
+      <div class="footer-actions">
+        <button id="back-top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg><span>回到顶部</span></button>
+        <span id="visits" hidden><span id="visitor-label">累计访客</span> <strong id="visit-count" aria-live="polite"></strong></span>
+      </div>
+    </div>
+  </footer>
   <dialog id="lightbox"><button class="dialog-close" aria-label="关闭">×</button><button class="lightbox-arrow lightbox-prev" data-lightbox-step="-1" aria-label="上一张照片" hidden>‹</button><img alt=""><button class="lightbox-arrow lightbox-next" data-lightbox-step="1" aria-label="下一张照片" hidden>›</button><div class="lightbox-caption"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
   <noscript>请开启 JavaScript 以浏览章节和照片。Please enable JavaScript.</noscript>
